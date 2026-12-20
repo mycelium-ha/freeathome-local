@@ -2,5 +2,5 @@
 # Home Assistant core (0.13.375 -> HA 2026.10.4), pytest, syrupy and coverage.
 pytest-homeassistant-custom-component==0.13.375
 pytest-cov==7.1.0
-mypy==2.4.1
+mypy==2.5.0
 ruff==0.17.6
