@@ -22,7 +22,7 @@ Before touching code, read the HA release notes and the developer blog posts (de
 
 ## 3. Test pin bump
 
-1. Fresh Python 3.14 environment, update `requirements_test.txt` (phcc version and the HA version in its comment), install.
+1. Fresh Python 3.14 environment, update `requirements_test.txt` (phcc version and the HA version in its comment), install. Set the `habluetooth` pin to the version in `homeassistant/components/bluetooth/manifest.json` of that HA release, then install again.
 2. `pytest -q -W default::DeprecationWarning -W default::PendingDeprecationWarning -rw -k "not test_platform_snapshot"` and read the warnings summary for warnings raised from `custom_components/freeathome_local` or about APIs it calls (ignore those from third-party packages). Also grep the test log for HA's own "deprecated" / "will stop working" log messages. Fix each one in this PR or list it with the HA version that removes it.
 3. Run the snapshot tests. Regenerate only if HA itself changed the output (`pytest tests/test_platforms.py --snapshot-update`) and review the `.ambr` diff line by line: expected are HA-side changes (new capability attributes, changed entity ID generation); unexpected are changed unique IDs, names, device classes or lost entities. Explain every kind of change in the PR description.
 4. Run the full `/check-quality`. Also run the minimum-HA suite: the code must still work on the minimum.
@@ -31,7 +31,7 @@ Before touching code, read the HA release notes and the developer blog posts (de
 ## 4. Minimum HA raise (only when needed)
 
 1. Write a new ADR in `docs/DECISIONS.md` (context, decision, consequences; mark the old one "Superseded by ADR-00N").
-2. Update together: `hacs.json` `homeassistant`, `requirements_test_min_ha.txt` (phcc pinning exactly that HA), AGENTS.md section 1, README requirements, `CHANGELOG.md` under "Breaking changes".
+2. Update together: `hacs.json` `homeassistant`, `requirements_test_min_ha.txt` (phcc pinning exactly that HA, plus its `habluetooth` pin), AGENTS.md section 1, README requirements, `CHANGELOG.md` under "Breaking changes".
 3. Remove compatibility code for older releases (AGENTS.md section 1 forbids guards for unsupported versions); `grep -rn "AwesomeVersion\|MAJOR_VERSION\|hasattr(" custom_components` is a start.
 4. Run the minimum-HA suite in its own environment; it must pass without deselecting more than the snapshot test.
 
