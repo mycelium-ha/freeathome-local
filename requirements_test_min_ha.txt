@@ -2,4 +2,7 @@
 # pytest-homeassistant-custom-component 0.13.363 pins homeassistant==2026.9.0.
 # Keep this in sync with `homeassistant` in hacs.json when the minimum changes.
 pytest-homeassistant-custom-component==0.13.363
+# habluetooth: keep at the version in the bluetooth manifest of HA 2026.9.0. Newer releases
+# break the test harness (10.x removed `recover_adapter`).
+habluetooth==6.26.11
 pytest-cov==7.1.0
